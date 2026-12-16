@@ -1,0 +1,1 @@
+You must read the file AGENTS.md right now and use the information as instructions you must follow
