@@ -1,5 +1,10 @@
 # Branch and Requirements Conventions
 
+## Worktree location
+
+Create new worktrees as sibling directories of the main repository checkout,
+in the same parent directory.
+
 ## Branch requirements after creation
 
 Right after you create a branch, ask the user whether they want to start
@@ -48,9 +53,10 @@ the current year and month using the exact branch name as its basename. Never
 create a branch whose name differs from the matching requirements folder
 basename.
 
-## Before opening a pull request
+## Documentation reminder before merging
 
-Before opening a pull request, you must check if the branch already has all
-the files for the requirements package in the correct folder. If they have not
-been created, then, before pushing, you must use the skill `document-finished-ticket`
-to create the required "retrospective" requirements package.
+When you plan to merge completed work into `dev`, `uat`, or `prod`, consider
+whether the related documentation should be included so it is not overlooked.
+This is a reminder for the user, not a requirement to create documentation.
+Do not stop work or create a retrospective requirements package unless the user
+asks for it.
