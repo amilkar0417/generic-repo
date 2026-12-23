@@ -5,12 +5,28 @@
 Create new worktrees as sibling directories of the main repository checkout,
 in the same parent directory.
 
+## Branch and worktree workflow
+
+Create or check out branches through `scripts/worktree.py` so each branch has a
+worktree whose directory name exactly matches the branch name. For a new local
+branch, create the branch and its worktree together. For a branch from `origin`,
+fetch it when needed, then create a local tracking branch and its worktree if no
+worktree is already registered for that branch. If the branch already has a
+worktree, reuse and report its path instead of creating a duplicate. Do not
+check out a task branch in the main repository worktree.
+
+After creating or checking out a task branch, rename the current conversation
+to the exact branch name using the active harness's conversation title tool.
+Under the Codex harness, use the `rename-conversation` skill and its
+`mcp__codex_tui__set_thread_title` tool. That tool is Codex-specific; under
+other harnesses use the title tool or interface that best suits that harness.
+
 ## Branch requirements after creation
 
-Right after you create a branch, ask the user whether they want to start
-working on the requirements. If they say yes, use the
-`document-specs-from-scratch` skill to create the complete pre-implementation
-specification package.
+After creating a task branch, rename the conversation as described above, then
+ask the user whether they want to start working on the requirements. If they
+say yes, use the `document-specs-from-scratch` skill to create the complete
+pre-implementation specification package.
 
 ## Branch names
 
